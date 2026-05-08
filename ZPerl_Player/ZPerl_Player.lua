@@ -1997,10 +1997,14 @@ end
 
 -- XPerl_Player_SetWidth
 function XPerl_Player_SetWidth(self)
+	-- CUSTOMIZATION: Increase width of unit frame
+	-- DEFAULT: 128
+	local CUSTOMIZATION_FRAME_WIDTH = 160;
+
 	pconf.size.width = max(0, pconf.size.width or 0)
 	if (pconf.percent) then
-		self.nameFrame:SetWidth(160 + pconf.size.width)
-		self.statsFrame:SetWidth(160 + pconf.size.width)
+		self.nameFrame:SetWidth(CUSTOMIZATION_FRAME_WIDTH + pconf.size.width)
+		self.statsFrame:SetWidth(CUSTOMIZATION_FRAME_WIDTH + pconf.size.width)
 		self.statsFrame.healthBar.percent:Show()
 		self.statsFrame.manaBar.percent:Show()
 
@@ -2010,9 +2014,27 @@ function XPerl_Player_SetWidth(self)
 		if (self.statsFrame.repBar) then
 			self.statsFrame.repBar.percent:Show()
 		end
+
+		-- CUSTOMIZATION: Align health percent to inner right edge of health bar
+		self.statsFrame.healthBar.percent:ClearAllPoints()
+		self.statsFrame.healthBar.percent:SetPoint("RIGHT", self.statsFrame.healthBar, "RIGHT", -1, 0)
+		self.statsFrame.healthBar.percent:SetJustifyH("RIGHT")
+
+		-- CUSTOMIZATION: Low-light health percent text
+		self.statsFrame.healthBar.percent:SetTextColor(0.67, 0.67, 0.67)
+
+		-- CUSTOMIZATION: Align mana percent to inner right edge of mana bar
+		self.statsFrame.manaBar.percent:ClearAllPoints()
+		self.statsFrame.manaBar.percent:SetPoint("RIGHT", self.statsFrame.manaBar, "RIGHT", -1, 0)
+		self.statsFrame.manaBar.percent:SetJustifyH("RIGHT")
+		
+		-- CUSTOMIZATION: Low-light mana percent text and shrink slightly to better fit inside bar
+		self.statsFrame.manaBar.percent:SetTextColor(0.67, 0.67, 0.67)
+		local fontFile, fontSize, fontFlags = self.statsFrame.manaBar.percent:GetFont()
+		self.statsFrame.manaBar.percent:SetFont(fontFile, 9, fontFlags)
 	else
-		self.nameFrame:SetWidth(128 + pconf.size.width)
-		self.statsFrame:SetWidth(128 + pconf.size.width)
+		self.nameFrame:SetWidth(CUSTOMIZATION_FRAME_WIDTH + pconf.size.width)
+		self.statsFrame:SetWidth(CUSTOMIZATION_FRAME_WIDTH + pconf.size.width)
 		self.statsFrame.healthBar.percent:Hide()
 		self.statsFrame.manaBar.percent:Hide()
 		if (self.statsFrame.xpBar) then
@@ -2026,7 +2048,7 @@ function XPerl_Player_SetWidth(self)
 	local h = 40 + ((((self.statsFrame.druidBar and self.statsFrame.druidBar:IsShown()) and 1 or 0) + (pconf.repBar and 1 or 0) + (pconf.xpBar and 1 or 0)) * 10)
 	self.statsFrame:SetHeight(h)
 
-	self:SetWidth(128 + (pconf.portrait and 1 or 0) * 62 + (pconf.percent and 1 or 0) * 32 + pconf.size.width)
+	self:SetWidth(CUSTOMIZATION_FRAME_WIDTH + (pconf.portrait and 1 or 0) * 62 + (pconf.percent and 1 or 0) * 32 + pconf.size.width)
 	self:SetScale(pconf.scale)
 
 	XPerl_StatsFrameSetup(self, {self.statsFrame.druidBar, self.statsFrame.xpBar, self.statsFrame.repBar})

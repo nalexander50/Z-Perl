@@ -672,9 +672,13 @@ function XPerl_StatsFrameSetup(self, others, offset)
 			x = 7
 		end
 
+		-- CUSTOMIZATION: Disable extra width being added to bars for percent
+		-- DEFAULT: percentSize
+		local CUSTOMIZATION_PERCENT_WIDTH_DISABLE = 0;
+
 		healthBar:ClearAllPoints()
 		healthBar:SetPoint("TOPLEFT", 5, -5)
-		healthBar:SetPoint("BOTTOMRIGHT", -(5 + percentSize), 5 + needTicker + (secondaryBarsShown * x))
+		healthBar:SetPoint("BOTTOMRIGHT", -(5 + CUSTOMIZATION_PERCENT_WIDTH_DISABLE), 5 + needTicker + (secondaryBarsShown * x))
 
 		manaBar:ClearAllPoints()
 		manaBar:SetPoint("BOTTOMLEFT", 5, -5 + needTicker + (secondaryBarsShown * 10))

@@ -881,7 +881,10 @@ function XPerl_SetSmoothBarColor(self, percentage)
 		self:SetStatusBarColor(r, g, b)
 
 		if (self.bg) then
-			self.bg:SetVertexColor(r, g, b, 0.25)
+			-- CUSTOMIZED: Set smooth background alpha to 0 to prevent coloration
+			-- DEFAULT: 0.25
+			local CUSTOMIZATION_SMOOTH_BAR_ALPHA = 0;
+			self.bg:SetVertexColor(r, g, b, CUSTOMIZATION_SMOOTH_BAR_ALPHA)
 		end
 	end
 end

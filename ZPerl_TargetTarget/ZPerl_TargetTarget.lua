@@ -587,23 +587,31 @@ end
 
 -- XPerl_TargetTarget_SetWidth
 function XPerl_TargetTarget_SetWidth(self)
+	-- CUSTOMIZATION: matches the width used when Percent is disabled
+	-- DEFAULT: 160
+	local CUSTOMIZATION_FRAME_WIDTH = 128;
 
 	self.conf.size.width = max(0, self.conf.size.width or 0)
 	local bonus = self.conf.size.width
 
 	if self.conf.percent then
 		if (not InCombatLockdown()) then
-			self:SetWidth(160 + bonus)
-			self.nameFrame:SetWidth(160 + bonus)
-			self.statsFrame:SetWidth(160 + bonus)
+			self:SetWidth(CUSTOMIZATION_FRAME_WIDTH + bonus)
+			self.nameFrame:SetWidth(CUSTOMIZATION_FRAME_WIDTH + bonus)
+			self.statsFrame:SetWidth(CUSTOMIZATION_FRAME_WIDTH + bonus)
+
+			-- CUSTOMIZATION: Align health percent to inner right edge of health bar
+			self.statsFrame.healthBar.percent:ClearAllPoints()
+			self.statsFrame.healthBar.percent:SetPoint("CENTER", self.statsFrame.healthBar, "CENTER", 0, 0)
+			self.statsFrame.healthBar.percent:SetJustifyH("CENTER")
 		end
 		self.statsFrame.healthBar.percent:Show()
 		self.statsFrame.manaBar.percent:Show()
 	else
 		if (not InCombatLockdown()) then
-			self:SetWidth(128 + bonus)
-			self.nameFrame:SetWidth(128 + bonus)
-			self.statsFrame:SetWidth(128 + bonus)
+			self:SetWidth(CUSTOMIZATION_FRAME_WIDTH + bonus)
+			self.nameFrame:SetWidth(CUSTOMIZATION_FRAME_WIDTH + bonus)
+			self.statsFrame:SetWidth(CUSTOMIZATION_FRAME_WIDTH + bonus)
 		end
 		self.statsFrame.healthBar.percent:Hide()
 		self.statsFrame.manaBar.percent:Hide()

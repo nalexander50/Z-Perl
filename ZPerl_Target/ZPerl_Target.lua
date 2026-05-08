@@ -1844,8 +1844,12 @@ end
 
 -- XPerl_Target_SetWidth
 function XPerl_Target_SetWidth(self)
+	-- CUSTOMIZATION: matches the width used when Percent is enabled
+	-- DEFAULT: 128
+	local CUSTOMIZATION_FRAME_WIDTH = 160;
+
 	self.conf.size.width = max(0, self.conf.size.width or 0)
-	local w = 128 + ((self.conf.portrait and 1 or 0) * 62) + ((self.conf.percent and 1 or 0) * 32) + self.conf.size.width
+	local w = CUSTOMIZATION_FRAME_WIDTH + ((self.conf.portrait and 1 or 0) * 62) + ((self.conf.percent and 1 or 0) * 32) + self.conf.size.width
 
 	if not InCombatLockdown() then
 		self:SetWidth(w)
@@ -1853,15 +1857,33 @@ function XPerl_Target_SetWidth(self)
 
 	if self.conf.percent then
 		if not InCombatLockdown() then
-			self.nameFrame:SetWidth(160 + self.conf.size.width)
-			self.statsFrame:SetWidth(160 + self.conf.size.width)
+			self.nameFrame:SetWidth(CUSTOMIZATION_FRAME_WIDTH + self.conf.size.width)
+			self.statsFrame:SetWidth(CUSTOMIZATION_FRAME_WIDTH + self.conf.size.width)
+
+			-- CUSTOMIZATION: Align health percent to inner right edge of health bar
+			self.statsFrame.healthBar.percent:ClearAllPoints()
+			self.statsFrame.healthBar.percent:SetPoint("RIGHT", self.statsFrame.healthBar, "RIGHT", -1, 0)
+			self.statsFrame.healthBar.percent:SetJustifyH("RIGHT")
+
+			-- CUSTOMIZATION: Low-light health percent text
+			self.statsFrame.healthBar.percent:SetTextColor(0.67, 0.67, 0.67)
+
+			-- CUSTOMIZATION: Align mana percent to inner right edge of mana bar
+			self.statsFrame.manaBar.percent:ClearAllPoints()
+			self.statsFrame.manaBar.percent:SetPoint("RIGHT", self.statsFrame.manaBar, "RIGHT", -1, 0)
+			self.statsFrame.manaBar.percent:SetJustifyH("RIGHT")
+			
+			-- CUSTOMIZATION: Low-light mana percent text and shrink slightly to better fit inside bar
+			self.statsFrame.manaBar.percent:SetTextColor(0.67, 0.67, 0.67)
+			local fontFile, _fontSize, fontFlags = self.statsFrame.manaBar.percent:GetFont()
+			self.statsFrame.manaBar.percent:SetFont(fontFile, 9, fontFlags)
 		end
 		self.statsFrame.healthBar.percent:Show()
 		self.statsFrame.manaBar.percent:Show()
 	else
 		if not InCombatLockdown() then
-			self.nameFrame:SetWidth(128 + self.conf.size.width)
-			self.statsFrame:SetWidth(128 + self.conf.size.width)
+			self.nameFrame:SetWidth(CUSTOMIZATION_FRAME_WIDTH + self.conf.size.width)
+			self.statsFrame:SetWidth(CUSTOMIZATION_FRAME_WIDTH + self.conf.size.width)
 		end
 		self.statsFrame.healthBar.percent:Hide()
 		self.statsFrame.manaBar.percent:Hide()
